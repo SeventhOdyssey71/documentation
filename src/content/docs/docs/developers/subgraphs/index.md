@@ -19,11 +19,11 @@ Subgraphs provide:
 
 Mezo subgraph repositories typically contain:
 
-- **[schema.graphql](https://github.com/mezo-org/subgraphs/tree/main/schema)**: GraphQL schema definitions
-- **[subgraph.yaml](https://github.com/mezo-org/subgraphs/tree/main)**: Subgraph manifest
-- **[src/](https://github.com/mezo-org/subgraphs/tree/main/src)**: Mapping logic (AssemblyScript)
-- **[abis/](https://github.com/mezo-org/subgraphs/tree/main/abis)**: Contract ABIs
-- **[tests/](https://github.com/mezo-org/subgraphs/tree/main/tests)**: Unit tests
+- **`schema.graphql`**: GraphQL schema definitions
+- **`subgraph.yaml`**: Subgraph manifest
+- **`src/`**: Mapping logic (AssemblyScript)
+- **`abis/`**: Contract ABIs
+- **`tests/`**: Unit tests
 
 ## Development Setup
 
@@ -37,10 +37,10 @@ Mezo subgraph repositories typically contain:
 
 ### Installation
 
-1. Clone the subgraph repository:
+1. Scaffold a new subgraph with the Graph CLI:
 ```bash
-git clone https://github.com/mezo-org/subgraphs.git
-cd subgraphs
+graph init --protocol ethereum --network mezo my-subgraph
+cd my-subgraph
 ```
 
 2. Install dependencies:
@@ -91,7 +91,7 @@ schema:
 dataSources:
   - kind: ethereum
     name: MUSDToken
-    network: mezo-mainnet
+    network: mezo
     source:
       address: "0x..." # Contract address
       abi: MUSD
@@ -249,7 +249,7 @@ Create a Goldsky configuration file:
   "dataSources": [
     {
       "name": "MUSD",
-      "network": "mezo-mainnet",
+      "network": "mezo",
       "address": "0x...",
       "startBlock": 0
     }
