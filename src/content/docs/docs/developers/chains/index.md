@@ -37,8 +37,8 @@ chains/
 
 **Network Details**:
 - Chain ID: `mezo-mainnet`
-- RPC Endpoint: `https://rpc.mezo.org`
-- WebSocket: `wss://rpc.mezo.org/websocket`
+- RPC Endpoint: `https://mezo-mainnet.boar.network`
+- WebSocket: `wss://mezo-mainnet.boar.network`
 - Explorer: `https://explorer.mezo.org`
 
 **Genesis Configuration**:
@@ -63,9 +63,9 @@ chains/
 
 **Network Details**:
 - Chain ID: `mezo-testnet`
-- RPC Endpoint: `https://testnet-rpc.mezo.org`
-- WebSocket: `wss://testnet-rpc.mezo.org/websocket`
-- Explorer: `https://testnet-explorer.mezo.org`
+- RPC Endpoint: `https://rpc.test.mezo.org`
+- WebSocket: `wss://rpc-ws.test.mezo.org`
+- Explorer: `https://explorer.test.mezo.org`
 
 ### Local Development Configuration
 
@@ -195,13 +195,13 @@ services:
 ```bash
 # Production configuration
 export CHAIN_ID="mezo-mainnet"
-export RPC_ENDPOINT="https://rpc.mezo.org"
+export RPC_ENDPOINT="https://mezo-mainnet.boar.network"
 export EXPLORER_URL="https://explorer.mezo.org"
 
 # Testnet configuration
 export CHAIN_ID="mezo-testnet"
-export RPC_ENDPOINT="https://testnet-rpc.mezo.org"
-export EXPLORER_URL="https://testnet-explorer.mezo.org"
+export RPC_ENDPOINT="https://rpc.test.mezo.org"
+export EXPLORER_URL="https://explorer.test.mezo.org"
 
 # Local development
 export CHAIN_ID="mezo-local"
@@ -276,12 +276,12 @@ global:
 scrape_configs:
   - job_name: 'mezod-mainnet'
     static_configs:
-      - targets: ['rpc.mezo.org:26660']
+      - targets: ['<your-mainnet-node-host>:26660']
     metrics_path: /metrics
 
   - job_name: 'mezod-testnet'
     static_configs:
-      - targets: ['testnet-rpc.mezo.org:26660']
+      - targets: ['<your-testnet-node-host>:26660']
     metrics_path: /metrics
 ```
 

@@ -149,7 +149,7 @@ pnpm preview
 import { ethers } from 'ethers';
 
 // Connect to Mezo network
-const provider = new ethers.JsonRpcProvider('https://rpc.mezo.org');
+const provider = new ethers.JsonRpcProvider('https://mezo-mainnet.boar.network');
 
 // Load contract ABI and address
 const contract = new ethers.Contract(
